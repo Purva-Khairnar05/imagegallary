@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Gallery</title>
+
+    <style>
+        body{
+            font-family: Arial;
+        }
+
+        .gallery-container{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .main-img{
+            height: 150px;
+        }
+
+        .btn-slide{
+            display: flex;
+            height: 30px;
+            width:30px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            border: 1px solid black;
+            user-select: none;
+        }
+
+        #gallery-preview{
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+
+        .preview-imges{
+            height:50px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .preview-imges:hover{
+            border: 2px solid black;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Main Image Section -->
+<div class="gallery-container">
+    <span class="btn-slide" onclick="slideLeft()">&lt;</span>
+
+    <img id="mainImage"
+    src="https://m.media-amazon.com/images/I/410zEa+u4sL._SX300_SY300_QL70_ML2_.jpg"
+    class="main-img" />
+
+    <span class="btn-slide" onclick="slideRight()">&gt;</span>
+</div>
+
+<!-- Preview Images -->
+<div id="gallery-preview"></div>
+
+<script>
+const IMAGES = [
+"https://m.media-amazon.com/images/I/410zEa+u4sL._SX300_SY300_QL70_ML2_.jpg",
+"https://m.media-amazon.com/images/I/619zWdlNnbL._SX679_.jpg",
+"https://m.media-amazon.com/images/I/41kFZHMEIDL._SX300_SY300_QL70_FMwebp_.jpg",
+"https://m.media-amazon.com/images/I/71GvHvqqFKL._AC_SY200_.jpg",
+"https://m.media-amazon.com/images/I/71n2GOWccWL._AC_SY200_.jpg"
+];
+
+let currentIndex = 0;
+
+// Show main image
+function showImage() {
+    const imgElement = document.getElementById("mainImage");
+    imgElement.src = IMAGES[currentIndex];
+}
+
+// Left arrow
+function slideLeft() {
+    if (currentIndex > 0) {
+        currentIndex--;
+    } else {
+        currentIndex = IMAGES.length - 1;
+    }
+    showImage();
+}
+
+// Right arrow
+function slideRight() {
+    if (currentIndex < IMAGES.length - 1) {
+        currentIndex++;
+    } else {
+        currentIndex = 0;
+    }
+    showImage();
+}
+
+function createGallarypreview() {
+    const container = document.getElementById("gallery-preview");
+
+    container.innerHTML = "";
+
+    for (let i = 0; i < IMAGES.length; i++) {
+        container.innerHTML += `
+            <img src="${IMAGES[i]}" 
+                 class="preview-imges"
+                 onclick="currentIndex=${i}; showImage()" />
+        `;
+    }
+}
+
+
+createGallarypreview();
+</script>
+
+</body>
+</html>
