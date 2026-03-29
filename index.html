@@ -79,13 +79,13 @@ const IMAGES = [
 
 let currentIndex = 0;
 
-// Show main image
+
 function showImage() {
     const imgElement = document.getElementById("mainImage");
     imgElement.src = IMAGES[currentIndex];
 }
 
-// Left arrow
+
 function slideLeft() {
     if (currentIndex > 0) {
         currentIndex--;
